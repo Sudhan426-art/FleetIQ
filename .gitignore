@@ -1,0 +1,23 @@
+# Dependencies & Virtual Environments
+node_modules/
+ai-service/.venv/
+__pycache__/
+*.pyc
+
+# Build Outputs
+frontend/dist/
+backend/FleetIQ.API/bin/
+backend/FleetIQ.API/obj/
+backend/FleetIQ.API/wwwroot/
+
+# Local Dev Database & Logs
+*.db
+*.db-shm
+*.db-wal
+*.log
+
+# IDE / OS
+.vs/
+.vscode/
+.DS_Store
+Thumbs.db
