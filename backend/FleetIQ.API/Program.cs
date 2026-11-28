@@ -45,7 +45,13 @@ builder.Services.AddAuthorization();
 
 builder.Services.AddHttpClient<AiClientService>(client =>
 {
-    client.BaseAddress = new Uri(builder.Configuration["AiService:BaseUrl"] ?? "http://localhost:8000");
+    var aiUrl = builder.Configuration["AiService:BaseUrl"] ?? "http://localhost:8000";
+    if (!aiUrl.StartsWith("http://", StringComparison.OrdinalIgnoreCase) &&
+        !aiUrl.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+    {
+        aiUrl = "http://" + aiUrl;
+    }
+    client.BaseAddress = new Uri(aiUrl);
     client.Timeout = TimeSpan.FromSeconds(15);
 });
 

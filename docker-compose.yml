@@ -1,0 +1,21 @@
+services:
+  ai-service:
+    build:
+      context: ./ai-service
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  fleetiq-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5050:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - Database__Provider=Sqlite
+      - AiService__BaseUrl=http://ai-service:8000
+    depends_on:
+      - ai-service
+    restart: unless-stopped
